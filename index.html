@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Calorie & BMI Calculator - Weight Loss & Fitness</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #10b981 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        h1 { text-align: center; color: #34d399; font-size: 25px; margin-bottom: 6px; }
+        p.subtitle { text-align: center; color: #cbd5e1; font-size: 14px; margin-bottom: 18px; }
+        .ad-space { width: 100%; min-height: 60px; margin: 12px 0; display: flex; justify-content: center; align-items: center; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 600; }
+        input, select {
+            width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #334155;
+            background: #1e293b; color: white; font-size: 15px; box-sizing: border-box;
+        }
+        button {
+            width: 100%; padding: 14px; background: linear-gradient(90deg, #10b981, #059669);
+            border: none; border-radius: 8px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 8px;
+        }
+        .result-box {
+            display: none; margin-top: 20px; padding: 18px; border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06); border-left: 5px solid #34d399;
+        }
+        .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .row:last-child { border-bottom: none; }
+        .val { font-weight: bold; color: #34d399; font-size: 17px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calorie & BMI Calculator</h1>
+        <p class="subtitle">Find your ideal weight & daily calories to lose or gain weight</p>
+        <div class="ad-space"></div>
+        <div class="form-group">
+            <label>Gender:</label>
+            <select id="gender"><option value="female" selected>Female</option><option value="male">Male</option></select>
+        </div>
+        <div class="form-group">
+            <label>Age (Years):</label>
+            <input type="number" id="age" value="25">
+        </div>
+        <div class="form-group">
+            <label>Weight (kg):</label>
+            <input type="number" id="weight" value="65">
+        </div>
+        <div class="form-group">
+            <label>Height (cm):</label>
+            <input type="number" id="height" value="165">
+        </div>
+        <button onclick="calcHealth()">Calculate My Plan 🥗</button>
+        <div class="result-box" id="resultBox">
+            <div class="row"><span>Your BMI Score:</span><span class="val" id="bmiVal">23.9</span></div>
+            <div class="row"><span>Maintain Weight:</span><span class="val" id="maintainVal">1,950 kcal/day</span></div>
+            <div class="row"><span>Weight Loss Goal:</span><span class="val" id="lossVal">1,450 kcal/day</span></div>
+        </div>
+        <div class="ad-space"></div>
+    </div>
+    <script>
+        function calcHealth() {
+            const g = document.getElementById('gender').value;
+            const age = parseFloat(document.getElementById('age').value);
+            const w = parseFloat(document.getElementById('weight').value);
+            const h = parseFloat(document.getElementById('height').value);
+            if (!age || !w || !h) return;
+            const bmi = (w / ((h / 100) ** 2)).toFixed(1);
+            let bmr = (10 * w) + (6.25 * h) - (5 * age) + (g === 'male' ? 5 : -161);
+            let maintain = Math.round(bmr * 1.375);
+            document.getElementById('bmiVal').innerText = bmi;
+            document.getElementById('maintainVal').innerText = maintain.toLocaleString() + " kcal/day";
+            document.getElementById('lossVal').innerText = (maintain - 500).toLocaleString() + " kcal/day";
+            document.getElementById('resultBox').style.display = "block";
+        }
+    </script>
+</body>
+</html>
